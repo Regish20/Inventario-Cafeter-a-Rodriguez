@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2ea">
+  <title>Café Rodríguez | Inventario</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CR</div>
+        <div>
+          <strong>Café Rodríguez</strong>
+          <span>Control de inventario</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">⌂</span> Resumen
+        </button>
+        <button class="nav-item" data-view="inventario">
+          <span class="nav-icon">▦</span> Inventario
+          <span class="nav-pill" id="inventoryCount">24</span>
+        </button>
+        <button class="nav-item" data-view="movimientos">
+          <span class="nav-icon">↕</span> Movimientos
+        </button>
+        <button class="nav-item" data-view="proveedores">
+          <span class="nav-icon">♙</span> Proveedores
+        </button>
+        <button class="nav-item" data-view="reportes">
+          <span class="nav-icon">◫</span> Reportes
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="mini-label">Consejo del día</span>
+        <strong>Revisa tus alertas antes de abrir.</strong>
+        <p>Tienes productos que necesitan atención.</p>
+        <button class="text-button" data-view-link="inventario">Ver alertas →</button>
+      </div>
+
+      <div class="profile">
+        <div class="avatar">MR</div>
+        <div>
+          <strong>María Rodríguez</strong>
+          <span>Administradora</span>
+        </div>
+        <button class="icon-button" aria-label="Más opciones">•••</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Abrir menú">☰</button>
+        <div class="topbar-title">
+          <span class="eyebrow">Sábado, 6 de junio</span>
+          <h1 id="pageTitle">Buenos días, María</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="global-search">
+            <span>⌕</span>
+            <input id="globalSearch" type="search" placeholder="Buscar producto...">
+            <kbd>Ctrl K</kbd>
+          </label>
+          <button class="notification-button" id="notificationButton" aria-label="Notificaciones">
+            ♧
+            <span></span>
+          </button>
+          <button class="primary-button" id="addProductButton">
+            <span>＋</span> Nuevo producto
+          </button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="welcome-banner">
+          <div>
+            <span class="banner-tag">Todo bajo control</span>
+            <h2>Tu cafetería, siempre abastecida.</h2>
+            <p>Una vista clara de lo que tienes, lo que usas y lo que necesitas comprar.</p>
+          </div>
+          <div class="banner-visual" aria-hidden="true">
+            <div class="cup">
+              <span class="steam steam-one"></span>
+              <span class="steam steam-two"></span>
+              <span class="coffee"></span>
+            </div>
+            <div class="saucer"></div>
+            <div class="bean bean-one"></div>
+            <div class="bean bean-two"></div>
+            <div class="bean bean-three"></div>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-icon green">▦</div>
+            <div class="metric-copy">
+              <span>Productos registrados</span>
+              <strong id="metricProducts">24</strong>
+              <small class="positive">↑ 3 este mes</small>
+            </div>
+            <div class="sparkbars green-bars"><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon gold">$</div>
+            <div class="metric-copy">
+              <span>Valor del inventario</span>
+              <strong id="metricValue">S/ 4,860</strong>
+              <small class="positive">↑ 8.2% este mes</small>
+            </div>
+            <div class="sparkline"><svg viewBox="0 0 100 32"><path d="M2 27 C20 26, 20 17, 38 20 S58 7, 72 13 S88 5, 98 3"></path></svg></div>
+          </article>
+          <article class="metric-card warning-card">
+            <div class="metric-icon orange">!</div>
+            <div class="metric-copy">
+              <span>Stock bajo</span>
+              <strong id="metricLow">4</strong>
+              <small>Requieren atención</small>
+            </div>
+            <button class="card-link" data-view-link="inventario">Revisar →</button>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon rose">↕</div>
+            <div class="metric-copy">
+              <span>Movimientos hoy</span>
+              <strong>18</strong>
+              <small>12 salidas · 6 entradas</small>
+            </div>
+            <div class="donut"><span>18</span></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel stock-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">Atención necesaria</span>
+                <h3>Productos con stock bajo</h3>
+              </div>
+              <button class="secondary-button" data-view-link="inventario">Ver inventario</button>
+            </div>
+            <div class="stock-list" id="lowStockList"></div>
+          </article>
+
+          <article class="panel category-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">Distribución actual</span>
+                <h3>Inventario por categoría</h3>
+              </div>
+              <button class="icon-button">•••</button>
+            </div>
+            <div class="category-chart">
+              <div class="category-donut" id="categoryDonut">
+                <div><strong id="donutTotal">24</strong><span>productos</span></div>
+              </div>
+              <div class="category-legend" id="categoryLegend"></div>
+            </div>
+          </article>
+
+          <article class="panel movements-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">Actividad reciente</span>
+                <h3>Últimos movimientos</h3>
+              </div>
+              <button class="secondary-button" data-view-link="movimientos">Ver todos</button>
+            </div>
+            <div class="movement-list" id="movementList"></div>
+          </article>
+
+          <article class="panel quick-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">Atajos</span>
+                <h3>Acciones rápidas</h3>
+              </div>
+            </div>
+            <div class="quick-actions">
+              <button id="quickEntry"><span class="quick-icon green">＋</span><strong>Registrar entrada</strong><small>Nuevo abastecimiento</small></button>
+              <button id="quickExit"><span class="quick-icon orange">−</span><strong>Registrar salida</strong><small>Consumo o merma</small></button>
+              <button data-view-link="reportes"><span class="quick-icon gold">◫</span><strong>Generar reporte</strong><small>Resumen del mes</small></button>
+              <button data-view-link="proveedores"><span class="quick-icon rose">♙</span><strong>Proveedores</strong><small>Contactos y pedidos</small></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="inventarioView">
+        <div class="view-heading">
+          <div>
+            <span class="section-kicker">Productos e insumos</span>
+            <h2>Inventario general</h2>
+            <p>Controla las existencias y detecta lo que debes reponer.</p>
+          </div>
+          <button class="primary-button desktop-add" id="addProductButtonTwo"><span>＋</span> Agregar producto</button>
+        </div>
+
+        <div class="panel inventory-panel">
+          <div class="inventory-toolbar">
+            <label class="table-search"><span>⌕</span><input id="inventorySearch" type="search" placeholder="Buscar en inventario"></label>
+            <div class="filter-group" id="categoryFilters">
+              <button class="filter-chip active" data-category="Todos">Todos</button>
+              <button class="filter-chip" data-category="Café">Café</button>
+              <button class="filter-chip" data-category="Lácteos">Lácteos</button>
+              <button class="filter-chip" data-category="Insumos">Insumos</button>
+              <button class="filter-chip" data-category="Descartables">Descartables</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Producto</th><th>Categoría</th><th>Stock</th><th>Estado</th><th>Valor</th><th></th></tr>
+              </thead>
+              <tbody id="inventoryTable"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="inventoryEmpty">
+            <strong>No encontramos productos</strong>
+            <span>Prueba con otro nombre o categoría.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="movimientosView">
+        <div class="view-heading">
+          <div>
+            <span class="section-kicker">Historial del inventario</span>
+            <h2>Movimientos</h2>
+            <p>Entradas, salidas y ajustes realizados recientemente.</p>
+          </div>
+          <button class="primary-button" id="movementButton"><span>＋</span> Registrar movimiento</button>
+        </div>
+        <div class="panel full-movements" id="fullMovementList"></div>
+      </section>
+
+      <section class="view" id="proveedoresView">
+        <div class="view-heading">
+          <div>
+            <span class="section-kicker">Aliados comerciales</span>
+            <h2>Proveedores</h2>
+            <p>Contactos frecuentes para mantener la cafetería abastecida.</p>
+          </div>
+        </div>
+        <div class="supplier-grid" id="supplierGrid"></div>
+      </section>
+
+      <section class="view" id="reportesView">
+        <div class="view-heading">
+          <div>
+            <span class="section-kicker">Lectura rápida</span>
+            <h2>Reportes</h2>
+            <p>Indicadores simples para tomar mejores decisiones.</p>
+          </div>
+          <button class="secondary-button" id="downloadReport">↓ Descargar resumen</button>
+        </div>
+        <div class="report-grid">
+          <article class="panel report-chart">
+            <div class="panel-heading"><div><span class="section-kicker">Últimos 7 días</span><h3>Consumo del inventario</h3></div></div>
+            <div class="bar-chart">
+              <div><i style="height:42%"></i><span>Lun</span></div><div><i style="height:58%"></i><span>Mar</span></div>
+              <div><i style="height:48%"></i><span>Mié</span></div><div><i style="height:76%"></i><span>Jue</span></div>
+              <div><i style="height:92%"></i><span>Vie</span></div><div><i style="height:68%"></i><span>Sáb</span></div>
+              <div><i style="height:26%"></i><span>Dom</span></div>
+            </div>
+          </article>
+          <article class="panel report-summary">
+            <span class="section-kicker">Resumen mensual</span>
+            <h3>Junio va por buen camino</h3>
+            <p>El desperdicio se redujo y el abastecimiento se mantiene estable.</p>
+            <div class="report-stat"><span>Consumo total</span><strong>S/ 1,284</strong></div>
+            <div class="report-stat"><span>Compras del mes</span><strong>S/ 1,690</strong></div>
+            <div class="report-stat"><span>Merma estimada</span><strong class="positive">2.1%</strong></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+      <span class="section-kicker">Actualizar inventario</span>
+      <h2 id="modalTitle">Agregar producto</h2>
+      <p id="modalSubtitle">Registra un nuevo producto o insumo.</p>
+      <form id="productForm">
+        <label>Nombre del producto<input name="name" required placeholder="Ej. Café orgánico"></label>
+        <div class="form-row">
+          <label>Categoría<select name="category"><option>Café</option><option>Lácteos</option><option>Insumos</option><option>Descartables</option></select></label>
+          <label>Unidad<select name="unit"><option>kg</option><option>litros</option><option>unidades</option><option>paquetes</option></select></label>
+        </div>
+        <div class="form-row">
+          <label>Stock actual<input name="stock" type="number" min="0" value="10" required></label>
+          <label>Stock mínimo<input name="minimum" type="number" min="0" value="5" required></label>
+        </div>
+        <label>Precio unitario (S/)<input name="price" type="number" min="0" step="0.10" value="12.00" required></label>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="modalCancel">Cancelar</button>
+          <button type="submit" class="primary-button">Guardar producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><span>✓</span><div><strong>Listo</strong><small id="toastMessage">Cambios guardados correctamente.</small></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
